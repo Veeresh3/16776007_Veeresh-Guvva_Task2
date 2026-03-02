@@ -1,0 +1,28 @@
+training:
+  matches: 1000
+  lr: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  ppo_clip: 0.2
+  ppo_epochs: 10
+  entropy_coef: 0.01
+  value_loss_coef: 0.5
+  update_every_n_steps: 2048
+  seed: 2024 # Different seed for this student
+
+evaluation:
+  matches: 200
+  opponents:
+    - "Random"
+    - "Heuristic_V1"
+    - "Heuristic_V2"
+
+reward_shaping:
+  use_shaping: true
+  high_card_penalty: -0.05
+  card_play_bonus: 0.02
+  hand_strength_bonus: 0.01
+
+logging:
+  log_dir: "outputs"
+  log_interval: 10
